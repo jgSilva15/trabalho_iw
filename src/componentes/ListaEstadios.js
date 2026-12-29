@@ -3,9 +3,12 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Card";
+import Form from "react-bootstrap/Form";
+
 
 function ListaEstadios() {
   const [lista, setLista] = useState([]);
+  const [pesquisa, setPesquisa] = useState("");
 
   useEffect(() => {
   const dadosGuardados = localStorage.getItem("estadios");
@@ -30,7 +33,13 @@ function ListaEstadios() {
     .catch((erro) => console.error(erro));
 }, []);
 
-  const cartoes = lista.map((estadio) => {
+ const estadiosFiltrados = lista.filter((estadio) => {
+  return estadio.nome
+    .toLowerCase()
+    .includes(pesquisa.trim().toLowerCase());
+});
+
+const cartoes = estadiosFiltrados.map((estadio) => {
   return (
     <Col key={estadio.id}>
       <Card className="h-100">
@@ -67,9 +76,28 @@ function ListaEstadios() {
   <Container className="py-4">
     <h1 className="mb-4">Lista de estádios</h1>
 
-    <Row xs={1} md={2} lg={3} className="g-4">
-      {cartoes}
-    </Row>
+    <Form.Group className="mb-4" controlId="pesquisaEstadios">
+      <Form.Label>Pesquisar por nome do estádio</Form.Label>
+
+      <Form.Control
+        type="search"
+        placeholder="Ex.: Emirates"
+        value={pesquisa}
+        onChange={(event) => setPesquisa(event.target.value)}
+      />
+    </Form.Group>
+
+    <p className="text-muted">
+      Resultados encontrados: {estadiosFiltrados.length}
+    </p>
+
+    {estadiosFiltrados.length === 0 ? (
+      <p>Não foram encontrados estádios para esta pesquisa.</p>
+    ) : (
+      <Row xs={1} md={2} lg={3} className="g-4">
+        {cartoes}
+      </Row>
+    )}
   </Container>
 );
 }
