@@ -83,15 +83,22 @@ function ListaEstadios() {
   const botoesPaginas = [];
 
   for (let numero = 1; numero <= totalPaginas; numero++) {
-    botoesPaginas.push(
-      <Pagination.Item
-        key={numero}
-        active={numero === paginaAtual}
-        onClick={() => setPaginaAtual(numero)}
-      >
-        {numero}
-      </Pagination.Item>
-    );
+    const distancia = Math.abs(numero - paginaAtual);
+    const extremo = numero === 1 || numero === totalPaginas;
+
+    if (distancia <= 1 || extremo) {
+      botoesPaginas.push(
+        <Pagination.Item
+          key={numero}
+          active={numero === paginaAtual}
+          onClick={() => setPaginaAtual(numero)}
+        >
+          {numero}
+        </Pagination.Item>
+      );
+    } else if (distancia === 2) {
+      botoesPaginas.push(<Pagination.Ellipsis key={"e" + numero} disabled />);
+    }
   }
 
   return (
@@ -125,7 +132,10 @@ function ListaEstadios() {
           </Row>
 
           {totalPaginas > 1 && (
-            <Pagination className="justify-content-center mt-4">
+            <Pagination
+              size="sm"
+              className="justify-content-center flex-wrap mt-4"
+            >
               <Pagination.Prev
                 disabled={paginaAtual === 1}
                 onClick={() => setPaginaAtual(paginaAtual - 1)}

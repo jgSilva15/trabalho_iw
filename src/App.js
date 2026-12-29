@@ -16,7 +16,7 @@ function App() {
             Estádios
           </Navbar.Brand>
 
-          <Nav className="ms-auto">
+                    <Nav className="ms-auto flex-row gap-3">
             <Nav.Link as={Link} to="/">
               Catálogo
             </Nav.Link>
@@ -31,13 +31,13 @@ function App() {
         <Route path="/" element={<ListaEstadios />} />
         <Route path="/login" element={<Login />} />
         <Route
-  path="/admin"
-  element={
-    <RotaProtegida>
-      <Admin />
-    </RotaProtegida>
-  }
-/>
+          path="/admin"
+          element={
+            <RotaProtegida>
+              <Admin />
+            </RotaProtegida>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

@@ -189,16 +189,16 @@ function Admin() {
   const linhas = lista.map((estadio) => {
     return (
       <tr key={estadio.id}>
-        <td>{estadio.id}</td>
+        <td className="text-nowrap">{estadio.id}</td>
         <td>{estadio.nome}</td>
         <td>{estadio.cidade}</td>
-        <td>{estadio.pais}</td>
-        <td>{estadio.capacidade}</td>
-        <td>
+        <td className="text-nowrap">{estadio.pais}</td>
+        <td className="text-nowrap">{estadio.capacidade}</td>
+        <td className="text-nowrap">
           <Button
             variant="primary"
             size="sm"
-            className="me-2"
+            className="me-1 py-0 px-2"
             onClick={() => iniciarEdicao(estadio)}
           >
             Editar
@@ -207,6 +207,7 @@ function Admin() {
           <Button
             variant="danger"
             size="sm"
+            className="py-0 px-2"
             onClick={() => apagarEstadio(estadio)}
           >
             Apagar
@@ -282,7 +283,14 @@ function Admin() {
         )}
       </Form>
 
-      <Table striped bordered hover responsive>
+      <Table
+        striped
+        bordered
+        hover
+        responsive
+        size="sm"
+        style={{ fontSize: "0.85rem" }}
+      >
         <thead>
           <tr>
             <th>ID</th>
