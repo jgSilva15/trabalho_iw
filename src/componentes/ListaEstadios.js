@@ -4,11 +4,14 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
+import Pagination from "react-bootstrap/Pagination";
 
 
 function ListaEstadios() {
   const [lista, setLista] = useState([]);
   const [pesquisa, setPesquisa] = useState("");
+  const [paginaAtual, setPaginaAtual] = useState(1);
+  const estadiosPorPagina = 6;
 
   useEffect(() => {
   const dadosGuardados = localStorage.getItem("estadios");
@@ -38,8 +41,14 @@ function ListaEstadios() {
     .toLowerCase()
     .includes(pesquisa.trim().toLowerCase());
 });
+const totalPaginas = Math.ceil(estadiosFiltrados.length / estadiosPorPagina);
 
-const cartoes = estadiosFiltrados.map((estadio) => {
+const inicio = (paginaAtual - 1) * estadiosPorPagina;
+const estadiosDaPagina = estadiosFiltrados.slice(
+  inicio,
+  inicio + estadiosPorPagina
+);
+const cartoes = estadiosDaPagina.map((estadio) => {
   return (
     <Col key={estadio.id}>
       <Card className="h-100">
@@ -71,7 +80,19 @@ const cartoes = estadiosFiltrados.map((estadio) => {
     </Col>
   );
 });
+const botoesPaginas = [];
 
+for (let numero = 1; numero <= totalPaginas; numero++) {
+  botoesPaginas.push(
+    <Pagination.Item
+      key={numero}
+      active={numero === paginaAtual}
+      onClick={() => setPaginaAtual(numero)}
+    >
+      {numero}
+    </Pagination.Item>
+  );
+}
   return (
   <Container className="py-4">
     <h1 className="mb-4">Lista de estádios</h1>
@@ -83,7 +104,10 @@ const cartoes = estadiosFiltrados.map((estadio) => {
         type="search"
         placeholder="Ex.: Emirates"
         value={pesquisa}
-        onChange={(event) => setPesquisa(event.target.value)}
+       onChange={(event) => {
+          setPesquisa(event.target.value);
+          setPaginaAtual(1);
+        }}
       />
     </Form.Group>
 
@@ -93,10 +117,28 @@ const cartoes = estadiosFiltrados.map((estadio) => {
 
     {estadiosFiltrados.length === 0 ? (
       <p>Não foram encontrados estádios para esta pesquisa.</p>
-    ) : (
-      <Row xs={1} md={2} lg={3} className="g-4">
-        {cartoes}
-      </Row>
+        ) : (
+      <>
+        <Row xs={1} md={2} lg={3} className="g-4">
+          {cartoes}
+        </Row>
+
+        {totalPaginas > 1 && (
+          <Pagination className="justify-content-center mt-4">
+            <Pagination.Prev
+              disabled={paginaAtual === 1}
+              onClick={() => setPaginaAtual(paginaAtual - 1)}
+            />
+
+            {botoesPaginas}
+
+            <Pagination.Next
+              disabled={paginaAtual === totalPaginas}
+              onClick={() => setPaginaAtual(paginaAtual + 1)}
+            />
+          </Pagination>
+        )}
+      </>
     )}
   </Container>
 );
