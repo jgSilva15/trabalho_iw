@@ -5,6 +5,7 @@ import Container from "react-bootstrap/Container";
 import ListaEstadios from "./componentes/ListaEstadios";
 import Login from "./componentes/Login";
 import Admin from "./componentes/Admin";
+import RotaProtegida from "./componentes/RotaProtegida";
 
 function App() {
   return (
@@ -29,7 +30,14 @@ function App() {
       <Routes>
         <Route path="/" element={<ListaEstadios />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route
+  path="/admin"
+  element={
+    <RotaProtegida>
+      <Admin />
+    </RotaProtegida>
+  }
+/>
       </Routes>
     </BrowserRouter>
   );
